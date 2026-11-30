@@ -4,7 +4,7 @@
     <title> Building an R package</title>
     <meta charset="utf-8" />
     <meta name="author" content="   Nicolas Casajus &amp; Aurélie Siberchicot" />
-    <script src="libs/header-attrs-2.30/header-attrs.js"></script>
+    <script src="libs/header-attrs-2.32/header-attrs.js"></script>
     <link href="libs/font-awesome-6.5.2/css/all.min.css" rel="stylesheet" />
     <link href="libs/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="css/xaringan-themer.css" type="text/css" />
@@ -24,7 +24,7 @@ class: right, middle, title-slide
 ### <br /><br /><br />Nicolas Casajus &amp; Aurélie Siberchicot
 ]
 .date[
-### .inst[December 2025]
+### .inst[December 2026]
 ]
 
 ---
@@ -51,8 +51,8 @@ and is easy to share with others.
 An <i class="fab fa-r-project" role="presentation" aria-label="r-project icon"></i> package:
 
 - is a collection of `well-documented functions`
-- makes your work more `reproducible`
-- makes your code `useful` for you and for others
+- makes your work more `robust`, `transparent`, and `reproducible`
+- makes your software development `traceable`, `shareable`, and `citable`
 
 
 --
@@ -60,9 +60,9 @@ An <i class="fab fa-r-project" role="presentation" aria-label="r-project icon"><
 &lt;br /&gt;
 
 
-As of today (2025-12-03):
-- **23027** packages are available on the [`CRAN`](https://cran.r-project.org)
-- **2361** packages on `Bioconductor`
+As of today (2026-11-30):
+- **25898** packages are available on the [`CRAN`](https://cran.r-project.org)
+- **2475** packages on `Bioconductor`
 
 ---
 
@@ -84,10 +84,8 @@ As of today (2025-12-03):
 
 &lt;br /&gt;
 
-.center[
 ![:scale 40%](img/rstudio.png)
-![:scale 40%](img/positron.png)
-]
+![:scale 55%](img/positron.png)
 
 .center[
 ![:scale 13.0%](img/hex-devtools.png)
@@ -1019,6 +1017,37 @@ Resources:
 
 ---
 
+## Manage data
+
+
+- Data distributed with the package
+- To illustrate examples and documentation
+- To test the package functions
+
+```
+.
+├── data/                  # Folder to store .rda files
+│   ├── mydata-1.rda       # A first R dataset
+│   └── mydata-2.rda       # A second R dataset
+│
+├── inst/                  # Folder to store internal objects
+│   └── extdata            # Folder to store non-R-specific form data
+│      └── raw-data-1.csv  # A first R dataset
+│      └── raw-data-2.txt  # A second R dataset
+│
+```
+
+
+&lt;br /&gt;
+
+<i class="far fa-hand-point-right" role="presentation" aria-label="hand-point-right icon"></i> &amp;nbsp;
+Resources: 
+[**R Packages Chap 7**](https://r-pkgs.org/data.html)
+
+
+
+---
+
 ## Add a vignette
 
 
@@ -1045,29 +1074,47 @@ Resources:
 [**R Package Chap 17**](https://r-pkgs.org/vignettes.html)
 
 
+
 ---
 
-## And...
+## Submit to CRAN
 
-- Deploy on **GitHub** - `usethis::use_github()`
-- Add a **README** (and badges) - `usethis::use_readme_rmd()`
-- Add a **NEWS** file - `usethis::use_news_md()`
-- Add a **Website** with `pkgdown`
-- Add a **Logo** with `hexSticker`
-- CI/CD with **GitHub Actions** - `usethis::use_github_action_*()`
-- Check your package with `rhub`
-- ~~Add a **DOI** with HAL or Zenodo~~ CRAN yields a DOI for your package
-- Archive your package on [Software Heritage](https://www.softwareheritage.org/?lang=fr)
+- `R CMD check pkg --as-cran`
+- on the current version of R-devel
+- on at least two OS
+- blank report: `0 errors | 0 warnings | 0 notes`
 
-&lt;br /&gt;
-- Submit to CRAN
-  - `R CMD check pkg --as-cran`
-  - on the current version of R-devel
-  - on at least two OS
-  - blank report: `0 errors | 0 warnings | 0 notes`
+
+<i class="far fa-hand-point-right" role="presentation" aria-label="hand-point-right icon"></i> &amp;nbsp;
+Resources: 
+[**R Package Chap 22**](https://r-pkgs.org/release.html)
+
 
 &lt;br /&gt;
-The ultimate resources: [**https://r-pkgs.org**](https://r-pkgs.org) and  [**Writing R Extensions**](https://cran.r-project.org/doc/manuals/r-release/R-exts.html)
+
+.center[
+![:scale 30%](img/feuartifice.jpg)
+]
+---
+
+## Collaborate, share, promote
+
+Building a package **improves** scientific reproducibility ... 
+**BUT...** a package alone is **not enough to guarantee** reproducibility
+
+- version control and integration
+  - Deploy on **GitHub** - `usethis::use_github()`
+  - CI/CD with **GitHub Actions** - `usethis::use_github_action_*()`
+
+- documentation and communication
+  - Add a **README** (and badges) - `usethis::use_readme_rmd()`
+  - Add a **NEWS** file - `usethis::use_news_md()`
+  - Add a **Website** with `pkgdown`
+  - Add a **Logo** with `hexSticker`
+
+- cite and archive
+  - CRAN yields a DOI for your package
+  - Archive your package on [Software Heritage](https://www.softwareheritage.org/?lang=fr)
 
     </textarea>
 <style data-target="print-only">@media screen {.remark-slide-container{display:block;}.remark-slide-scaler{box-shadow:none;}}</style>

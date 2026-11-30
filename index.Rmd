@@ -1,7 +1,7 @@
 ---
 title: "<br />Building an R package"
 subtitle: "<i>Become an R developer</i>"
-date: .inst[December 2025]
+date: .inst[December 2026]
 author: <br /><br /><br />Nicolas Casajus & Aurélie Siberchicot
 output:
   xaringan::moon_reader:
@@ -46,8 +46,8 @@ library(magrittr)
 An `r fontawesome::fa_i("r-project")` package:
 
 - is a collection of `well-documented functions`
-- makes your work more `reproducible`
-- makes your code `useful` for you and for others
+- makes your work more `robust`, `transparent`, and `reproducible`
+- makes your software development `traceable`, `shareable`, and `citable`
 
 
 --
@@ -79,9 +79,8 @@ As of today (`r Sys.Date()`):
 
 <br />
 
-.center[
 ![:scale 40%](img/rstudio.png)
-]
+![:scale 55%](img/positron.png)
 
 .center[
 ![:scale 13.0%](img/hex-devtools.png)
@@ -978,6 +977,37 @@ Resources:
 
 ---
 
+## Manage data
+
+
+- Data distributed with the package
+- To illustrate examples and documentation
+- To test the package functions
+
+```
+.
+├── data/                  # Folder to store .rda files
+│   ├── mydata-1.rda       # A first R dataset
+│   └── mydata-2.rda       # A second R dataset
+│
+├── inst/                  # Folder to store internal objects
+│   └── extdata            # Folder to store non-R-specific form data
+│      └── raw-data-1.csv  # A first R dataset
+│      └── raw-data-2.txt  # A second R dataset
+│
+```
+
+
+<br />
+
+`r fontawesome::fa_i("hand-point-right")` &nbsp;
+Resources: 
+[**R Packages Chap 7**](https://r-pkgs.org/data.html)
+
+
+
+---
+
 ## Add a vignette
 
 
@@ -1003,27 +1033,45 @@ Resources:
 [**R Package Chap 17**](https://r-pkgs.org/vignettes.html)
 
 
+
 ---
 
-## And...
+## Submit to CRAN
 
-- Deploy on **GitHub** - `usethis::use_github()`
-- Add a **README** (and badges) - `usethis::use_readme_rmd()`
-- Add a **NEWS** file - `usethis::use_news_md()`
-- Add a **Website** with `pkgdown`
-- Add a **Logo** with `hexSticker`
-- CI/CD with **GitHub Actions** - `usethis::use_github_action_*()`
-- Check your package with `rhub`
-- ~~Add a **DOI** with HAL or Zenodo~~ CRAN yields a DOI for your package
-- Archive your package on [Software Heritage](https://www.softwareheritage.org/?lang=fr)
+- `R CMD check pkg --as-cran`
+- on the current version of R-devel
+- on at least two OS
+- blank report: `0 errors | 0 warnings | 0 notes`
 
-<br />
-- Submit to CRAN
-  - `R CMD check pkg --as-cran`
-  - on the current version of R-devel
-  - on at least two OS
-  - blank report: `0 errors | 0 warnings | 0 notes`
+
+`r fontawesome::fa_i("hand-point-right")` &nbsp;
+Resources: 
+[**R Package Chap 22**](https://r-pkgs.org/release.html)
+
 
 <br />
-The ultimate resources: [**https://r-pkgs.org**](https://r-pkgs.org) and  [**Writing R Extensions**](https://cran.r-project.org/doc/manuals/r-release/R-exts.html)
+
+.center[
+![:scale 30%](img/feuartifice.jpg)
+]
+---
+
+## Collaborate, share, promote
+
+Building a package **improves** scientific reproducibility ... 
+**BUT...** a package alone is **not enough to guarantee** reproducibility
+
+- version control and integration
+  - Deploy on **GitHub** - `usethis::use_github()`
+  - CI/CD with **GitHub Actions** - `usethis::use_github_action_*()`
+
+- documentation and communication
+  - Add a **README** (and badges) - `usethis::use_readme_rmd()`
+  - Add a **NEWS** file - `usethis::use_news_md()`
+  - Add a **Website** with `pkgdown`
+  - Add a **Logo** with `hexSticker`
+
+- cite and archive
+  - CRAN yields a DOI for your package
+  - Archive your package on [Software Heritage](https://www.softwareheritage.org/?lang=fr)
 
